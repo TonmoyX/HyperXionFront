@@ -14,7 +14,7 @@ export default async function Page() {
   return (
     <CategoryPage
       slug="black-holes"
-      crumbs={[{ label: 'Universe', href: '/universe' }, { label: 'Black Holes' }]}
+      crumbs={[{ label: 'Black Holes' }]}
       fallback={{ eyebrow: 'Black holes', title: 'Black Holes', subtitle: 'Regions of space where gravity is so strong that not even light can escape.' }}
       art={<PlanetOrb slug="bh" size={230} bodyType="black_hole" />}
       empty={!r?.items.length}

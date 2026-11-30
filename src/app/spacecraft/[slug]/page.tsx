@@ -53,7 +53,7 @@ export default async function SpacecraftDetailPage({ params }: Props) {
         )}
         <Container className="grid items-center gap-8 py-6 md:grid-cols-[1.4fr_1fr] md:py-10">
           <div>
-            <Breadcrumbs items={[{ label: 'Universe', href: '/universe' }, { label: 'Spacecraft', href: '/spacecraft' }, { label: c.name }]} />
+            <Breadcrumbs items={[{ label: 'Spacecraft', href: '/spacecraft' }, { label: c.name }]} />
             <div className="flex flex-wrap gap-2">
               <Badge color={TONE[c.missionStatus]}>{SPACECRAFT_STATUS_LABEL[c.missionStatus]}</Badge>
               <Badge color="indigo">{SPACECRAFT_TYPE_LABEL[c.spacecraftType]}</Badge>

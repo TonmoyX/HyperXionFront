@@ -7,17 +7,28 @@ import { BodyCard } from '@/components/cards';
 import { BodyVisual } from '@/components/BodyVisual';
 import { Container, EmptyState, PageHeader, SectionHeading } from '@/components/ui';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { RoundImage } from '@/components/RoundImage';
+import { getCmsPage, heroOf } from '@/components/cms/CmsPageView';
+import type { Media } from '@/lib/types';
 
 export const generateMetadata = () =>
   pageMetadata({ title: 'The Solar System', description: 'The Sun, eight planets, dwarf planets and moons — explore scientific data for every world.', path: '/solar-system' });
 
 export default async function SolarSystemPage() {
-  const data = await safe(apiGet<SolarSystem>('/solar-system', ['celestial-bodies']), null);
+  const [data, page] = await Promise.all([safe(apiGet<SolarSystem>('/solar-system', ['celestial-bodies']), null), safe(getCmsPage('solar-system'), null)]);
+  // Heading and round picture are editable in the Control Center (Pages Manager → “solar-system”).
+  const hero = heroOf(page);
+  const heroImage = (hero?.image as Media | null | undefined) ?? null;
   if (!data) return <Container className="py-12"><EmptyState title="The Solar System is temporarily unavailable" message="Please try again in a moment." /></Container>;
   const { star, planets, dwarfPlanets, counts } = data;
   return (
     <>
-      <PageHeader eyebrow="Solar System" title="Our cosmic neighbourhood" subtitle="One star, eight planets and countless smaller worlds. Select any body to explore its scientific profile.">
+      <PageHeader
+        eyebrow={hero?.eyebrow ?? 'Solar System'}
+        title={hero?.title ?? 'Our cosmic neighbourhood'}
+        subtitle={hero?.subtitle ?? 'One star, eight planets and countless smaller worlds. Select any body to explore its scientific profile.'}
+        art={heroImage ? <RoundImage media={heroImage} size={200} priority /> : undefined}
+      >
         <dl className="mt-6 flex flex-wrap gap-8 text-sm">
           {(['planet', 'dwarf_planet', 'moon'] as const).map((t) => (
             <div key={t}>

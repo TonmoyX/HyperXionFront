@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { NavItem, SiteSettings } from '@/lib/types';
 import { NavLinks } from './NavLinks';
 import { MobileNav } from './MobileNav';
+import { MusicToggle } from './MusicToggle';
 
 export function Logo({ name }: { name: string }) {
   return (
@@ -18,6 +19,7 @@ export function Logo({ name }: { name: string }) {
 
 export function SiteHeader({ nav, settings }: { nav: NavItem[]; settings: SiteSettings }) {
   const name = settings['site.identity']?.siteName ?? 'HyperXion';
+  const music = settings['site.music'];
   return (
     <header className="sticky top-0 z-40 border-b border-line/50 bg-bg/70 backdrop-blur-xl">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-accent focus:px-3 focus:py-2 focus:text-bg">
@@ -25,10 +27,13 @@ export function SiteHeader({ nav, settings }: { nav: NavItem[]; settings: SiteSe
       </a>
       <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
         <Logo name={name} />
-        <nav aria-label="Main">
-          <NavLinks items={nav} />
-        </nav>
-        <MobileNav items={nav} />
+        <div className="flex items-center gap-3">
+          <nav aria-label="Main">
+            <NavLinks items={nav} />
+          </nav>
+          {music?.enabled && music.audio?.url && <MusicToggle src={music.audio.url} title={music.title} credit={music.credit} volume={music.volume} />}
+          <MobileNav items={nav} />
+        </div>
       </div>
     </header>
   );

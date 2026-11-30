@@ -33,7 +33,7 @@ export default async function RocketSciencePage({ searchParams }: { searchParams
   return (
     <CategoryPage
       slug="rocket-science"
-      crumbs={[{ label: 'Universe', href: '/universe' }, { label: 'Rocket Science' }]}
+      crumbs={[{ label: 'Rocket Science' }]}
       fallback={{ eyebrow: 'Rocket Science', title: 'Rocket Science', subtitle: 'Free PDF guides on how spaceflight works.' }}
       art={<RocketVisual size={240} />}
     >

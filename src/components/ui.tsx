@@ -29,14 +29,26 @@ export function SectionHeading({ eyebrow, title, subtitle, action }: { eyebrow?:
   );
 }
 
-export function PageHeader({ eyebrow, title, subtitle, children }: { eyebrow?: string; title: string; subtitle?: string | null; children?: ReactNode }) {
+export function PageHeader({ eyebrow, title, subtitle, children, art }: { eyebrow?: string; title: string; subtitle?: string | null; children?: ReactNode; art?: ReactNode }) {
+  const text = (
+    <div>
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+      <h1 className="mt-2 max-w-4xl font-display text-4xl font-semibold tracking-tight text-fg sm:text-5xl">{title}</h1>
+      {subtitle && <p className="mt-3 max-w-2xl text-lg text-muted">{subtitle}</p>}
+      {children}
+    </div>
+  );
   return (
     <header className="border-b border-line/60 pb-5 pt-6 sm:pt-10">
       <Container>
-        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-        <h1 className="mt-2 max-w-4xl font-display text-4xl font-semibold tracking-tight text-fg sm:text-5xl">{title}</h1>
-        {subtitle && <p className="mt-3 max-w-2xl text-lg text-muted">{subtitle}</p>}
-        {children}
+        {art ? (
+          <div className="grid items-center gap-8 md:grid-cols-[1.4fr_1fr]">
+            {text}
+            <div className="hidden justify-center md:flex">{art}</div>
+          </div>
+        ) : (
+          text
+        )}
       </Container>
     </header>
   );

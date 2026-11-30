@@ -1,3 +1,4 @@
+import { RoundImage } from '../RoundImage';
 import type { CmsSection } from '@/lib/types';
 import { apiList, apiGet, qs, safe } from '@/lib/api';
 import type { ArticleCard as A, BodyCard as B, MissionCard as M, MissionUpdate, QuizCard as Q, RoadmapItem } from '@/lib/types';
@@ -174,8 +175,13 @@ function Hero({ c, first, art }: { c: C; first: boolean; art?: React.ReactNode }
             </div>
           )}
         </div>
-        {first && !c.backgroundMedia && art && <div className="relative hidden h-[260px] items-center justify-center lg:flex" aria-hidden>{art}</div>}
-        {first && !c.backgroundMedia && !art && (
+        {first && c.image && (
+          <div className="relative hidden items-center justify-center lg:flex">
+            <RoundImage media={c.image} size={240} priority />
+          </div>
+        )}
+        {first && !c.backgroundMedia && !c.image && art && <div className="relative hidden h-[260px] items-center justify-center lg:flex" aria-hidden>{art}</div>}
+        {first && !c.backgroundMedia && !c.image && !art && (
           <div className="relative hidden h-[280px] lg:block" aria-hidden>
             <div className="absolute left-1/2 top-1/2 h-[360px] w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-line/60" />
             <div className="absolute left-1/2 top-1/2 h-[250px] w-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-line/50" />

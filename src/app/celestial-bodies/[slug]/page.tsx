@@ -110,7 +110,7 @@ export default async function BodyPage({ params }: Props) {
         )}
         <Container className="grid items-center gap-8 py-6 md:grid-cols-[1.4fr_1fr] md:py-10">
           <div>
-            <Breadcrumbs items={[{ label: 'Universe', href: '/universe' }, category, ...(b.parent ? [{ label: b.parent.name, href: `/celestial-bodies/${b.parent.slug}` }] : []), { label: b.name }]} />
+            <Breadcrumbs items={[category, ...(b.parent ? [{ label: b.parent.name, href: `/celestial-bodies/${b.parent.slug}` }] : []), { label: b.name }]} />
             <div className="flex flex-wrap items-center gap-2">
               <Badge color={b.bodyType === 'star' ? 'amber' : b.bodyType === 'black_hole' ? 'red' : b.bodyType === 'comet' ? 'sky' : b.bodyType === 'galaxy' ? 'green' : 'indigo'}>{BODY_TYPE_LABEL[b.bodyType]}</Badge>
               {b.classification && <span className="text-sm text-muted">{b.classification}</span>}

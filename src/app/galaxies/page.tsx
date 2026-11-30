@@ -14,7 +14,7 @@ export default async function Page() {
   return (
     <CategoryPage
       slug="galaxies"
-      crumbs={[{ label: 'Universe', href: '/universe' }, { label: 'Galaxies' }]}
+      crumbs={[{ label: 'Galaxies' }]}
       fallback={{ eyebrow: 'Galaxies', title: 'Galaxies', subtitle: 'Vast islands of stars, gas and dust.' }}
       art={<PlanetOrb slug="andromeda-galaxy" size={260} bodyType="galaxy" />}
       empty={!r?.items.length}

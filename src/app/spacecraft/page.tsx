@@ -29,7 +29,7 @@ export default async function SpacecraftPage({ searchParams }: { searchParams: P
   return (
     <CategoryPage
       slug="spacecraft"
-      crumbs={[{ label: 'Universe', href: '/universe' }, { label: 'Spacecraft' }]}
+      crumbs={[{ label: 'Spacecraft' }]}
       fallback={{ eyebrow: 'Spacecraft', title: 'Spacecraft', subtitle: 'The machines that explore space for us.' }}
       art={<div className="h-56 w-80"><SpacecraftVisual type="probe" /></div>}
       empty={!all?.items.length}

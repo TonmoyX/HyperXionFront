@@ -14,7 +14,7 @@ export default async function Page() {
   return (
     <CategoryPage
       slug="stars"
-      crumbs={[{ label: 'Universe', href: '/universe' }, { label: 'Stars' }]}
+      crumbs={[{ label: 'Stars' }]}
       fallback={{ eyebrow: 'Stars', title: 'Stars', subtitle: 'Famous stars beyond our Sun.' }}
       art={<PlanetOrb slug="rigel" size={230} bodyType="star" />}
       empty={!r?.items.length}

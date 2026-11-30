@@ -8,6 +8,9 @@ import { date } from '@/lib/format';
 
 export const getCmsPage = (slug: string) => apiGetOrNull<CmsPage>(`/pages/${slug}`, ['pages', `pages:${slug}`]);
 
+/** The hero block's content of a CMS page (eyebrow, title, subtitle, image…), if any. */
+export const heroOf = (page: CmsPage | null) => page?.sections.find((s) => s.sectionKey === 'hero')?.content ?? null;
+
 export async function cmsMetadata(slug: string, path: string) {
   const page = await getCmsPage(slug);
   if (!page) return {};

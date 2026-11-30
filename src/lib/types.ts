@@ -297,6 +297,7 @@ export interface SiteSettings {
   'site.announcement'?: { enabled: boolean; message: string; href?: string; tone?: 'info' | 'success' | 'warning' };
   'site.seo'?: { defaultTitle: string; titleTemplate?: string; defaultDescription?: string; ogImage?: Media | null; twitterHandle?: string };
   'site.footer'?: { text?: string; copyright?: string };
+  'site.music'?: { enabled: boolean; title?: string; credit?: string; volume?: number; audio?: Media | null };
 }
 
 export interface Paged<T> {

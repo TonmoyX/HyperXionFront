@@ -166,3 +166,12 @@ body {
   padding: 0.5em;
   text-align: left;
 }
+
+/* Navbar music button equaliser */
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[eq"] { animation: none !important; transform: scaleY(0.6); }
+}

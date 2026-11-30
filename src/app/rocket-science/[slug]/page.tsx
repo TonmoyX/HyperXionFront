@@ -52,7 +52,7 @@ export default async function DocumentPage({ params }: Props) {
         }}
       />
       <Container className="pt-6 sm:pt-10">
-        <Breadcrumbs items={[{ label: 'Universe', href: '/universe' }, { label: 'Rocket Science', href: '/rocket-science' }, { label: d.title }]} />
+        <Breadcrumbs items={[{ label: 'Rocket Science', href: '/rocket-science' }, { label: d.title }]} />
         <div className="flex flex-wrap items-center gap-2">
           {d.topic && <Badge color="indigo">{d.topic}</Badge>}
           <Badge color={d.level === 'beginner' ? 'green' : d.level === 'intermediate' ? 'amber' : 'red'}>{DIFFICULTY_LABEL[d.level]}</Badge>
