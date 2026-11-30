@@ -11,6 +11,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Browser-side router cache: show admin changes within 30 s even during in-site navigation.
+  experimental: { staleTimes: { dynamic: 0, static: 30 } },
   poweredByHeader: false,
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];

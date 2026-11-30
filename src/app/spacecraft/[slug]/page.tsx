@@ -51,7 +51,7 @@ export default async function SpacecraftDetailPage({ params }: Props) {
             <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/80 to-bg/30" />
           </div>
         )}
-        <Container className="grid items-center gap-8 py-6 md:grid-cols-[1.3fr_1fr] md:py-10">
+        <Container className="grid items-center gap-8 py-6 md:grid-cols-[1.4fr_1fr] md:py-10">
           <div>
             <Breadcrumbs items={[{ label: 'Universe', href: '/universe' }, { label: 'Spacecraft', href: '/spacecraft' }, { label: c.name }]} />
             <div className="flex flex-wrap gap-2">
@@ -62,7 +62,14 @@ export default async function SpacecraftDetailPage({ params }: Props) {
             {c.operator && <p className="mt-3 text-muted">{c.operator}</p>}
             {c.shortDescription && <p className="mt-5 max-w-xl text-lg text-muted">{c.shortDescription}</p>}
           </div>
-          {!c.coverImage && (
+          {c.thumbnail ? (
+            <div className="flex justify-center">
+              {/* Round thumbnail, matching the celestial-body pages. */}
+              <div className="h-[200px] w-[200px] overflow-hidden rounded-full shadow-[0_0_60px_rgba(56,189,248,0.25)] ring-1 ring-line/70">
+                <MediaImage media={c.thumbnail} sizes="200px" priority className="h-full w-full object-cover" />
+              </div>
+            </div>
+          ) : (
             <div className="mx-auto h-44 w-full max-w-sm">
               <SpacecraftVisual type={c.spacecraftType} />
             </div>
