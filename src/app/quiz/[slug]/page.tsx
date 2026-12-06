@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const q = await getQuiz(slug);
   if (!q) notFound();
-  return pageMetadata({ title: q.title, description: q.summary, path: `/quiz/${q.slug}` });
+  return pageMetadata({ title: `${q.title} Quiz`, description: q.summary, path: `/quiz/${q.slug}` });
 }
 
 export default async function QuizPage({ params }: Props) {

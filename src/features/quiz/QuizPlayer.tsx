@@ -88,7 +88,7 @@ export function QuizPlayer({ quiz }: { quiz: { id: string; slug: string; title: 
             {error}
           </p>
         )}
-        <p className="text-muted">{quiz.timeLimitSeconds ? 'The timer starts as soon as you begin.' : 'Take your time — there is no time limit.'}</p>
+        <p className="text-muted">{quiz.timeLimitSeconds ? 'The timer starts as soon as you begin.' : 'No timer on this one, so take your time.'}</p>
         {quiz.maxAttemptsPerUser && <p className="mt-1 text-sm text-muted">Attempts allowed: {quiz.maxAttemptsPerUser}</p>}
         <button
           type="button"

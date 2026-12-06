@@ -1,11 +1,12 @@
+import { getCmsPage } from '@/components/cms/CmsPageView';
 import { apiList, qs, safe } from '@/lib/api';
 import type { ArticleCard as A } from '@/lib/types';
-import { pageMetadata } from '@/lib/seo';
+import { landingMetadata } from '@/lib/seo';
 import { ArticleCard } from '@/components/cards';
 import { Container, EmptyState, PageHeader } from '@/components/ui';
 import { Pagination } from '@/components/Pagination';
 
-export const generateMetadata = () => pageMetadata({ title: 'Discoveries', description: 'Notable discoveries across the Solar System and beyond.', path: '/discoveries' });
+export const generateMetadata = () => landingMetadata('discoveries', '/discoveries', { title: 'Space Discoveries That Changed What We Know', description: 'Hidden oceans, methane lakes and other findings from missions and telescopes, explained without the jargon and linked back to the sources.' }, getCmsPage);
 
 export default async function DiscoveriesPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const page = Math.max(1, Number((await searchParams).page) || 1);
@@ -13,7 +14,7 @@ export default async function DiscoveriesPage({ searchParams }: { searchParams: 
   const [lead, ...rest] = r?.items ?? [];
   return (
     <>
-      <PageHeader eyebrow="Discoveries" title="What we have learned" subtitle="Hidden oceans, methane seas and other findings that changed how we see our cosmic neighbourhood." />
+      <PageHeader eyebrow="Discoveries" title="Space discoveries" subtitle="An ocean under the ice, rain made of methane, and other things we only found out because we sent something to look." />
       <Container className="py-8">
         {!lead ? (
           <EmptyState title="No discoveries published yet" />

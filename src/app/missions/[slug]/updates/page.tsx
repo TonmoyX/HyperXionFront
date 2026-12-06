@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const m = await getMission(slug);
   if (!m) notFound();
-  return pageMetadata({ title: `${m.title} — Updates`, description: `Chronological progress updates for ${m.title}.`, path: `/missions/${slug}/updates` });
+  return pageMetadata({ title: `${m.title}: Latest Mission Updates`, description: `News from ${m.title} in the order it happened, from launch day to the most recent milestone.`, path: `/missions/${slug}/updates` });
 }
 
 export default async function UpdatesPage({ params, searchParams }: Props) {
@@ -28,7 +28,7 @@ export default async function UpdatesPage({ params, searchParams }: Props) {
   });
   return (
     <>
-      <PageHeader eyebrow="Mission updates" title={mission.title} subtitle="Chronological progress reports and announcements." />
+      <PageHeader eyebrow="Mission updates" title={mission.title} subtitle="What happened and when, oldest first." />
       <Container className="max-w-3xl py-8">
         <Breadcrumbs items={[{ label: 'Missions', href: '/missions' }, { label: mission.title, href: `/missions/${slug}` }, { label: 'Updates' }]} />
         {r.items.length ? <UpdatesTimeline updates={r.items} full /> : <EmptyState title="No updates published yet" />}

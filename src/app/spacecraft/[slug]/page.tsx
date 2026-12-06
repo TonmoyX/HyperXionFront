@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { apiGetOrNull } from '@/lib/api';
 import type { SpacecraftDetail } from '@/lib/types';
-import { pageMetadata } from '@/lib/seo';
+import { pageMetadata, publisher } from '@/lib/seo';
 import { plainText } from '@/lib/markdown';
 import { absoluteUrl } from '@/lib/site';
 import { SPACECRAFT_STATUS_LABEL, SPACECRAFT_TYPE_LABEL, date, num } from '@/lib/format';
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const c = await getCraft(slug);
   if (!c) notFound();
-  return pageMetadata({ title: c.seoTitle ?? c.name, description: c.seoDescription ?? c.shortDescription ?? plainText(c.descriptionMd), path: `/spacecraft/${c.slug}`, image: c.coverImage, type: 'article' });
+  return pageMetadata({ title: c.seoTitle ?? `${c.name}: Mission, Facts and Specs`, description: c.seoDescription ?? c.shortDescription ?? plainText(c.descriptionMd), path: `/spacecraft/${c.slug}`, image: c.coverImage, type: 'article', modifiedTime: c.updatedAt });
 }
 
 const TONE = { active: 'green', planned: 'indigo', completed: 'sky', retired: 'slate', lost: 'red' } as const;
@@ -43,7 +43,7 @@ export default async function SpacecraftDetailPage({ params }: Props) {
   ];
   return (
     <article>
-      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: c.name, description: c.shortDescription, url: absoluteUrl(`/spacecraft/${c.slug}`), dateModified: c.updatedAt, ...(c.coverImage && { image: c.coverImage.url }) }} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: c.seoTitle ?? c.name, description: c.seoDescription ?? c.shortDescription, url: absoluteUrl(`/spacecraft/${c.slug}`), mainEntityOfPage: absoluteUrl(`/spacecraft/${c.slug}`), dateModified: c.updatedAt, publisher: await publisher(), about: { '@type': 'Thing', name: c.name }, ...(c.coverImage && { image: c.coverImage.url }) }} />
       <header className="relative isolate overflow-hidden border-b border-line/60">
         {c.coverImage && (
           <div className="absolute inset-0 -z-10">

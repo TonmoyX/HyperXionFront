@@ -1,12 +1,13 @@
+import { getCmsPage } from '@/components/cms/CmsPageView';
 import { apiList, qs, safe } from '@/lib/api';
 import type { BodyCard as B } from '@/lib/types';
-import { pageMetadata } from '@/lib/seo';
+import { landingMetadata } from '@/lib/seo';
 import { BodyCard } from '@/components/cards';
 import { CategoryPage } from '@/components/universe/CategoryPage';
 import { PlanetOrb } from '@/components/PlanetOrb';
 
 export async function generateMetadata() {
-  return pageMetadata({ title: 'Stars', description: 'Famous stars beyond the Sun: distances, sizes and spectral types.', path: '/stars' });
+  return landingMetadata('stars', '/stars', { title: 'Famous Stars: Sirius, Betelgeuse, Polaris and More', description: 'How far away the best-known stars in the night sky are, how big they get, and why a few of them, like Betelgeuse, are close to the end of their lives.' }, getCmsPage);
 }
 
 export default async function Page() {
@@ -15,7 +16,7 @@ export default async function Page() {
     <CategoryPage
       slug="stars"
       crumbs={[{ label: 'Stars' }]}
-      fallback={{ eyebrow: 'Stars', title: 'Stars', subtitle: 'Famous stars beyond our Sun.' }}
+      fallback={{ eyebrow: 'Stars', title: 'Stars', subtitle: 'The bright ones you can find tonight, and a few you never will without a telescope.' }}
       art={<PlanetOrb slug="rigel" size={230} bodyType="star" />}
       empty={!r?.items.length}
     >

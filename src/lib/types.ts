@@ -295,7 +295,7 @@ export interface SiteSettings {
   'site.contact'?: { email?: string; phone?: string; address?: string };
   'site.social'?: { links: { label: string; href: string }[] };
   'site.announcement'?: { enabled: boolean; message: string; href?: string; tone?: 'info' | 'success' | 'warning' };
-  'site.seo'?: { defaultTitle: string; titleTemplate?: string; defaultDescription?: string; ogImage?: Media | null; twitterHandle?: string };
+  'site.seo'?: { defaultTitle: string; titleTemplate?: string; defaultDescription?: string; ogImage?: Media | null; twitterHandle?: string; googleVerification?: string; bingVerification?: string };
   'site.footer'?: { text?: string; copyright?: string };
   'site.music'?: { enabled: boolean; title?: string; credit?: string; volume?: number; audio?: Media | null };
 }

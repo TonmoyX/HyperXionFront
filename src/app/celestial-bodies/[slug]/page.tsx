@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { apiGetOrNull } from '@/lib/api';
 import type { BodyDetail } from '@/lib/types';
-import { pageMetadata } from '@/lib/seo';
+import { pageMetadata, publisher } from '@/lib/seo';
 import { plainText } from '@/lib/markdown';
 import { absoluteUrl } from '@/lib/site';
 import { BODY_TYPE_LABEL, DIFFICULTY_LABEL, distanceKm, lightYears, num, period, solarMasses } from '@/lib/format';
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const b = await getBody(slug);
   if (!b) notFound();
-  return pageMetadata({ title: b.seoTitle ?? b.name, description: b.seoDescription ?? b.shortDescription ?? plainText(b.descriptionMd), path: `/celestial-bodies/${b.slug}`, image: b.coverImage, type: 'article' });
+  return pageMetadata({ title: b.seoTitle ?? `${b.name}: Facts, Data and Exploration`, description: b.seoDescription ?? b.shortDescription ?? plainText(b.descriptionMd), path: `/celestial-bodies/${b.slug}`, image: b.coverImage, type: 'article', modifiedTime: b.updatedAt });
 }
 
 export default async function BodyPage({ params }: Props) {
@@ -93,8 +93,10 @@ export default async function BodyPage({ params }: Props) {
         data={{
           '@context': 'https://schema.org',
           '@type': 'Article',
-          headline: b.name,
-          description: b.shortDescription,
+          headline: b.seoTitle ?? b.name,
+          description: b.seoDescription ?? b.shortDescription,
+          mainEntityOfPage: absoluteUrl(`/celestial-bodies/${b.slug}`),
+          publisher: await publisher(),
           url: absoluteUrl(`/celestial-bodies/${b.slug}`),
           dateModified: b.updatedAt,
           ...(b.coverImage && { image: b.coverImage.url }),

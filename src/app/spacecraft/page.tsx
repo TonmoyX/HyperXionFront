@@ -1,14 +1,15 @@
+import { getCmsPage } from '@/components/cms/CmsPageView';
 import Link from 'next/link';
 import { apiList, qs, safe } from '@/lib/api';
 import type { SpacecraftCard as C, SpacecraftType } from '@/lib/types';
-import { pageMetadata } from '@/lib/seo';
+import { landingMetadata } from '@/lib/seo';
 import { SPACECRAFT_TYPE_LABEL } from '@/lib/format';
 import { SpacecraftCard } from '@/components/cards';
 import { CategoryPage } from '@/components/universe/CategoryPage';
 import { SpacecraftVisual } from '@/components/SpacecraftVisual';
 
 export async function generateMetadata() {
-  return pageMetadata({ title: 'Spacecraft', description: 'Probes, telescopes, rovers and space stations exploring the universe.', path: '/spacecraft' });
+  return landingMetadata('spacecraft', '/spacecraft', { title: 'Spacecraft and Space Telescopes: Hubble, Webb, Voyager and the ISS', description: "What each spacecraft was built to do, where it is now, how it's powered and what it found. Telescopes, probes and the space station in one place." }, getCmsPage);
 }
 
 const TYPES = Object.keys(SPACECRAFT_TYPE_LABEL) as SpacecraftType[];
@@ -30,7 +31,7 @@ export default async function SpacecraftPage({ searchParams }: { searchParams: P
     <CategoryPage
       slug="spacecraft"
       crumbs={[{ label: 'Spacecraft' }]}
-      fallback={{ eyebrow: 'Spacecraft', title: 'Spacecraft', subtitle: 'The machines that explore space for us.' }}
+      fallback={{ eyebrow: 'Spacecraft', title: 'Spacecraft', subtitle: 'Telescopes, probes and one very large space station. What each was built for and what it found.' }}
       art={<div className="h-56 w-80"><SpacecraftVisual type="probe" /></div>}
       empty={!all?.items.length}
     >

@@ -96,7 +96,7 @@ export const MISSION_TYPE_LABEL: Record<MissionType, string> = {
 export const MISSION_TYPE_NOTE: Record<MissionType, string> = {
   real_world: 'Operated by the organisation named. Status reflects publicly verified information.',
   historical: 'Dates and outcomes are presented as historical information.',
-  conceptual: 'This is a HyperXion conceptual project — not an operational mission.',
+  conceptual: 'This is a HyperXion concept study. Nothing has been built or launched.',
   research_plan: 'This is planned research, not operational activity.',
   proposed: 'This mission is a proposal and has not been formally confirmed.',
 };

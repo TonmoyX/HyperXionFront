@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const r = await apiGetOrNull<Roadmap>(`/missions/${encodeURIComponent(slug)}/roadmap`, tags(slug));
   if (!r) notFound();
-  return pageMetadata({ title: `${r.mission.title} — Roadmap`, description: `Public roadmap, progress and milestones for ${r.mission.title}.`, path: `/missions/${slug}/roadmap` });
+  return pageMetadata({ title: `${r.mission.title} Roadmap and Milestones`, description: `Where ${r.mission.title} stands right now: the phases already done, the work in progress and the milestones still ahead.`, path: `/missions/${slug}/roadmap` });
 }
 
 export default async function RoadmapPage({ params }: Props) {

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { apiGetOrNull } from '@/lib/api';
 import type { DocumentDetail } from '@/lib/types';
-import { pageMetadata } from '@/lib/seo';
+import { pageMetadata, publisher } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/site';
 import { DIFFICULTY_LABEL, fileSize } from '@/lib/format';
 import { Badge, Container, SectionHeading } from '@/components/ui';
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const d = await getDoc(slug);
   if (!d) notFound();
-  return pageMetadata({ title: d.seoTitle ?? d.title, description: d.seoDescription ?? d.summary, path: `/rocket-science/${d.slug}`, image: d.coverImage, type: 'article' });
+  return pageMetadata({ title: d.seoTitle ?? d.title, description: d.seoDescription ?? d.summary, path: `/rocket-science/${d.slug}`, image: d.coverImage, type: 'article', modifiedTime: d.updatedAt });
 }
 
 export default async function DocumentPage({ params }: Props) {
@@ -46,6 +46,7 @@ export default async function DocumentPage({ params }: Props) {
           url: absoluteUrl(`/rocket-science/${d.slug}`),
           encodingFormat: 'application/pdf',
           isAccessibleForFree: true,
+          publisher: await publisher(),
           ...(d.authors && { author: d.authors }),
           ...(d.license && { license: d.license }),
           dateModified: d.updatedAt,

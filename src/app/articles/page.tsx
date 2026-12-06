@@ -1,13 +1,14 @@
+import { getCmsPage } from '@/components/cms/CmsPageView';
 import Link from 'next/link';
 import { apiList, qs, safe } from '@/lib/api';
 import type { ArticleCard as A, ArticleKind } from '@/lib/types';
-import { pageMetadata } from '@/lib/seo';
+import { landingMetadata } from '@/lib/seo';
 import { ARTICLE_KIND_LABEL } from '@/lib/format';
 import { ArticleCard } from '@/components/cards';
 import { Container, EmptyState, PageHeader } from '@/components/ui';
 import { Pagination } from '@/components/Pagination';
 
-export const generateMetadata = () => pageMetadata({ title: 'Articles', description: 'Educational articles and discoveries about planets, moons and space exploration.', path: '/articles' });
+export const generateMetadata = () => landingMetadata('articles', '/articles', { title: 'Space Articles and Explainers', description: "Plain-English explainers on planets, moons and exploration: how big the Solar System really is, why Europa might host life, Titan's methane seas and more." }, getCmsPage);
 
 const KINDS = Object.keys(ARTICLE_KIND_LABEL) as ArticleKind[];
 
@@ -19,7 +20,7 @@ export default async function ArticlesPage({ searchParams }: { searchParams: Pro
   const r = await safe(apiList<A>(`/articles${qs({ kind, tag, page, limit: 12 })}`, ['articles']), null);
   return (
     <>
-      <PageHeader eyebrow="Articles" title="Read & learn" subtitle={tag ? `Articles tagged “${tag}”.` : 'Explainers, discoveries and learning resources from the HyperXion editorial team.'} />
+      <PageHeader eyebrow="Articles" title="Space articles and explainers" subtitle={tag ? `Articles tagged “${tag}”.` : 'Longer reads on planets, moons and exploration, written to make sense without a physics degree.'} />
       <Container className="py-6">
         <div className="flex flex-wrap gap-2">
           {[undefined, ...KINDS].map((k) => (

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { pageMetadata } from '@/lib/seo';
+import { pageMetadata, publisher } from '@/lib/seo';
 import { plainText } from '@/lib/markdown';
 import { absoluteUrl } from '@/lib/site';
 import { MISSION_TYPE_NOTE, date } from '@/lib/format';
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const m = await getMission(slug);
   if (!m) notFound();
-  return pageMetadata({ title: m.seoTitle ?? m.title, description: m.seoDescription ?? m.summary ?? plainText(m.descriptionMd), path: `/missions/${m.slug}`, image: m.coverImage });
+  return pageMetadata({ title: m.seoTitle ?? m.title, description: m.seoDescription ?? m.summary ?? plainText(m.descriptionMd), path: `/missions/${m.slug}`, image: m.coverImage, type: 'article', modifiedTime: m.updatedAt });
 }
 
 export default async function MissionPage({ params }: Props) {
@@ -34,7 +34,7 @@ export default async function MissionPage({ params }: Props) {
 
   return (
     <article>
-      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Event', name: m.title, description: m.summary, url: absoluteUrl(`/missions/${m.slug}`), ...(m.launchDate && { startDate: m.launchDate }), ...(m.organization && { organizer: { '@type': 'Organization', name: m.organization } }) }} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: m.seoTitle ?? m.title, description: m.seoDescription ?? m.summary, url: absoluteUrl(`/missions/${m.slug}`), mainEntityOfPage: absoluteUrl(`/missions/${m.slug}`), dateModified: m.updatedAt, publisher: await publisher(), about: { '@type': 'Thing', name: m.title, ...(m.organization && { provider: { '@type': 'Organization', name: m.organization } }) }, ...(m.coverImage && { image: m.coverImage.url }) }} />
       <header className="relative isolate overflow-hidden border-b border-line/60">
         {m.coverImage && (
           <div className="absolute inset-0 -z-10">

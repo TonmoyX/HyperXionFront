@@ -1,6 +1,7 @@
+import { getCmsPage } from '@/components/cms/CmsPageView';
 import { ApiError, qs, safe } from '@/lib/api';
 import type { Difficulty, DocumentCard as Doc } from '@/lib/types';
-import { pageMetadata } from '@/lib/seo';
+import { landingMetadata } from '@/lib/seo';
 import { DIFFICULTY_LABEL } from '@/lib/format';
 import { CategoryPage } from '@/components/universe/CategoryPage';
 import { RocketVisual } from '@/components/RocketVisual';
@@ -10,7 +11,7 @@ import { DocumentCard } from '@/features/documents/DocumentCard';
 import { DocFilters } from '@/features/documents/DocFilters';
 
 export async function generateMetadata() {
-  return pageMetadata({ title: 'Rocket Science', description: 'Free PDF guides on propulsion, orbital mechanics and spaceflight engineering — open to everyone.', path: '/rocket-science' });
+  return landingMetadata('rocket-science', '/rocket-science', { title: 'Rocket Science Guides: Free PDFs on Propulsion and Orbits', description: 'Short, free PDF guides to how rockets work: thrust, the rocket equation, delta-v and orbital mechanics, with worked numbers you can check yourself.' }, getCmsPage);
 }
 
 const LEVELS = Object.keys(DIFFICULTY_LABEL) as Difficulty[];
@@ -34,7 +35,7 @@ export default async function RocketSciencePage({ searchParams }: { searchParams
     <CategoryPage
       slug="rocket-science"
       crumbs={[{ label: 'Rocket Science' }]}
-      fallback={{ eyebrow: 'Rocket Science', title: 'Rocket Science', subtitle: 'Free PDF guides on how spaceflight works.' }}
+      fallback={{ eyebrow: 'Rocket Science', title: 'Rocket Science', subtitle: 'Short PDF guides that explain how rockets actually get to orbit. Free, and no sign-up.' }}
       art={<RocketVisual size={240} />}
     >
       <DocFilters basePath="/rocket-science" topics={r?.meta.topics ?? []} levels={LEVELS.map((l) => ({ value: l, label: DIFFICULTY_LABEL[l] }))} topic={topic} level={level} />

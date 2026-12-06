@@ -1,13 +1,14 @@
+import { getCmsPage } from '@/components/cms/CmsPageView';
 import { apiGet, apiList, qs, safe } from '@/lib/api';
 import type { Difficulty, QuizCard as Q, QuizCategory } from '@/lib/types';
-import { pageMetadata } from '@/lib/seo';
+import { landingMetadata } from '@/lib/seo';
 import { DIFFICULTY_LABEL } from '@/lib/format';
 import { QuizCard } from '@/components/cards';
 import { Container, EmptyState, PageHeader } from '@/components/ui';
 import { Pagination } from '@/components/Pagination';
 import { QuizFilters } from '@/features/quiz/QuizFilters';
 
-export const generateMetadata = () => pageMetadata({ title: 'Quizzes', description: 'Test your space knowledge with interactive, server-scored quizzes.', path: '/quiz' });
+export const generateMetadata = () => landingMetadata('quiz', '/quiz', { title: 'Space Quizzes: Test What You Know About the Planets', description: 'Free space and astronomy quizzes. Try the Solar System basics or the history of exploration, then see which answers you got right and why.' }, getCmsPage);
 
 const DIFFS = Object.keys(DIFFICULTY_LABEL) as Difficulty[];
 
@@ -22,7 +23,7 @@ export default async function QuizListPage({ searchParams }: { searchParams: Pro
   ]);
   return (
     <>
-      <PageHeader eyebrow="Quiz" title="Test your knowledge" subtitle="Answers are checked on our servers when you submit. Explanations appear on your results page." />
+      <PageHeader eyebrow="Quiz" title="Space quizzes" subtitle="Quick quizzes on the planets and the history of spaceflight. You'll see the right answers, and why, once you finish." />
       <Container className="py-6">
         <QuizFilters
           categories={cats.map((c) => ({ value: c.slug, label: `${c.name} (${c.quizCount})` }))}

@@ -14,6 +14,8 @@ export const heroOf = (page: CmsPage | null) => page?.sections.find((s) => s.sec
 export async function cmsMetadata(slug: string, path: string) {
   const page = await getCmsPage(slug);
   if (!page) return {};
+  // The homepage uses the site's default title as-is rather than "Home · Site name".
+  if (path === '/') return pageMetadata({ title: null, description: page.seoDescription, path });
   return pageMetadata({ title: page.seoTitle ?? page.title, description: page.seoDescription, path });
 }
 

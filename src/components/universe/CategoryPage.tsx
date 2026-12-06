@@ -15,7 +15,7 @@ export async function CategoryPage({ slug, fallback, crumbs, children, empty, ar
       {page?.sections.length ? <SectionRenderer sections={page.sections} heroArt={art} /> : <PageHeader {...fallback} />}
       <Container className="pb-6">
         <Breadcrumbs items={crumbs} />
-        {empty ? <EmptyState title="Nothing published here yet" message="New entries added in the Control Center will appear automatically." /> : children}
+        {empty ? <EmptyState title="Nothing published here yet" message="We're still writing this section. Check back soon." /> : children}
       </Container>
     </>
   );

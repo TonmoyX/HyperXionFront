@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { apiGetOrNull } from '@/lib/api';
 import type { ArticleDetail } from '@/lib/types';
-import { pageMetadata } from '@/lib/seo';
+import { pageMetadata, publisher } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/site';
 import { ARTICLE_KIND_LABEL, date } from '@/lib/format';
 import { Badge, Container, SectionHeading } from '@/components/ui';
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const a = await getArticle(slug);
   if (!a) notFound();
-  return pageMetadata({ title: a.seoTitle ?? a.title, description: a.seoDescription ?? a.summary, path: `/articles/${a.slug}`, image: a.coverImage, type: 'article' });
+  return pageMetadata({ title: a.seoTitle ?? a.title, description: a.seoDescription ?? a.summary, path: `/articles/${a.slug}`, image: a.coverImage, type: 'article', publishedTime: a.publishedAt, modifiedTime: a.updatedAt });
 }
 
 export default async function ArticlePage({ params }: Props) {
@@ -32,8 +32,11 @@ export default async function ArticlePage({ params }: Props) {
         data={{
           '@context': 'https://schema.org',
           '@type': 'Article',
-          headline: a.title,
-          description: a.summary,
+          headline: a.seoTitle ?? a.title,
+          description: a.seoDescription ?? a.summary,
+          mainEntityOfPage: absoluteUrl(`/articles/${a.slug}`),
+          publisher: await publisher(),
+          ...(a.tags?.length && { keywords: a.tags.join(', ') }),
           url: absoluteUrl(`/articles/${a.slug}`),
           datePublished: a.publishedAt,
           dateModified: a.updatedAt,

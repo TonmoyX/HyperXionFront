@@ -1,13 +1,14 @@
+import { getCmsPage } from '@/components/cms/CmsPageView';
 import Link from 'next/link';
 import { apiList, qs, safe } from '@/lib/api';
 import type { MissionCard as M, MissionStatus, MissionType } from '@/lib/types';
-import { pageMetadata } from '@/lib/seo';
+import { landingMetadata } from '@/lib/seo';
 import { MISSION_STATUS_LABEL, MISSION_TYPE_LABEL } from '@/lib/format';
 import { MissionCard } from '@/components/cards';
 import { Container, EmptyState, PageHeader } from '@/components/ui';
 import { Pagination } from '@/components/Pagination';
 
-export const generateMetadata = () => pageMetadata({ title: 'Missions', description: 'Real-world, historical and HyperXion concept missions — status, progress and roadmaps.', path: '/missions' });
+export const generateMetadata = () => landingMetadata('missions', '/missions', { title: 'Space Missions: Past, Present and Planned', description: 'Follow real missions like Perseverance, Europa Clipper and Voyager 1, look back at Apollo 11, and see where each one stands, with dates and progress.' }, getCmsPage);
 
 type SP = Promise<{ status?: string; type?: string; page?: string }>;
 const STATUSES = Object.keys(MISSION_STATUS_LABEL) as MissionStatus[];
@@ -31,7 +32,7 @@ export default async function MissionsPage({ searchParams }: { searchParams: SP 
 
   return (
     <>
-      <PageHeader eyebrow="Missions" title="Mission control" subtitle="Follow robotic explorers, historic achievements and HyperXion’s own concept studies. Every mission is clearly labelled by type." />
+      <PageHeader eyebrow="Missions" title="Space missions" subtitle="Rovers, probes and crewed flights, past and present, plus a couple of our own concept studies. Each one is labelled so you know which is which." />
       <Container className="py-6">
         <div className="space-y-3">
           <div className="flex flex-wrap gap-2" aria-label="Filter by status">

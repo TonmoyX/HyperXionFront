@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { apiGet, safe } from '@/lib/api';
 import type { SolarSystem } from '@/lib/types';
-import { pageMetadata } from '@/lib/seo';
+import { landingMetadata } from '@/lib/seo';
 import { distanceKm, num } from '@/lib/format';
 import { BodyCard } from '@/components/cards';
 import { BodyVisual } from '@/components/BodyVisual';
@@ -12,7 +12,7 @@ import { getCmsPage, heroOf } from '@/components/cms/CmsPageView';
 import type { Media } from '@/lib/types';
 
 export const generateMetadata = () =>
-  pageMetadata({ title: 'The Solar System', description: 'The Sun, eight planets, dwarf planets and moons — explore scientific data for every world.', path: '/solar-system' });
+  landingMetadata('solar-system', '/solar-system', { title: 'The Solar System: Planets, Moons and Dwarf Planets', description: 'A guide to the Sun, all eight planets, the dwarf planets and the moons worth knowing, with sizes, temperatures, distances and what makes each world odd.' }, getCmsPage);
 
 export default async function SolarSystemPage() {
   const [data, page] = await Promise.all([safe(apiGet<SolarSystem>('/solar-system', ['celestial-bodies']), null), safe(getCmsPage('solar-system'), null)]);
@@ -26,7 +26,7 @@ export default async function SolarSystemPage() {
       <PageHeader
         eyebrow={hero?.eyebrow ?? 'Solar System'}
         title={hero?.title ?? 'Our cosmic neighbourhood'}
-        subtitle={hero?.subtitle ?? 'One star, eight planets and countless smaller worlds. Select any body to explore its scientific profile.'}
+        subtitle={hero?.subtitle ?? 'One star, eight planets and a lot of smaller worlds. Pick any of them to see the numbers and the story behind it.'}
         art={heroImage ? <RoundImage media={heroImage} size={200} priority /> : undefined}
       >
         <dl className="mt-6 flex flex-wrap gap-8 text-sm">
@@ -74,7 +74,7 @@ export default async function SolarSystemPage() {
 
       <section className="py-8">
         <Container>
-          <SectionHeading title="Planets" subtitle="The eight major planets, from scorching Mercury to windswept Neptune." />
+          <SectionHeading title="Planets" subtitle="Four rocky worlds close to the Sun, then four giants further out." />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {planets.map((p) => (
               <BodyCard key={p.id} body={p} />
@@ -97,7 +97,7 @@ export default async function SolarSystemPage() {
       {dwarfPlanets.length > 0 && (
         <section className="py-8">
           <Container>
-            <SectionHeading title="Dwarf planets" subtitle="Round worlds that have not cleared their orbital neighbourhood." />
+            <SectionHeading title="Dwarf planets" subtitle="Big enough to pull themselves round, not big enough to clear their orbits. Pluto is the famous one." />
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {dwarfPlanets.map((p) => (
                 <BodyCard key={p.id} body={p} />
