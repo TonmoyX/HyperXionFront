@@ -28,6 +28,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/**
+ * Pages are rendered on request rather than prerendered during `next build`, so a deploy never
+ * depends on the API being awake. API responses are still cached per fetch (revalidate + tags).
+ */
+export const dynamic = 'force-dynamic';
+
 export const viewport: Viewport = { themeColor: '#070B16', colorScheme: 'dark' };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

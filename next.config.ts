@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
   // Browser-side router cache: show admin changes within 30 s even during in-site navigation.
   experimental: { staleTimes: { dynamic: 0, static: 30 } },
   poweredByHeader: false,
+  // Lint runs separately (npm run lint); production installs skip ESLint.
+  eslint: { ignoreDuringBuilds: true },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

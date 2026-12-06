@@ -3,6 +3,8 @@ import type { Paged } from './types';
 
 const BASE = process.env.API_INTERNAL_URL ?? 'http://localhost:4000/api/v1';
 const DEFAULT_REVALIDATE = 300;
+/** A slow or sleeping backend must never hang a page render (or a build) indefinitely. */
+export const API_TIMEOUT_MS = Number(process.env.API_TIMEOUT_MS ?? 10_000);
 
 export class ApiError extends Error {
   constructor(
@@ -27,6 +29,7 @@ async function request<T>(path: string, tags: string[], revalidate = DEFAULT_REV
   const res = await fetch(`${BASE}${path}`, {
     headers: { accept: 'application/json' },
     next: { tags, revalidate },
+    signal: AbortSignal.timeout(API_TIMEOUT_MS),
   });
   if (!res.ok) {
     let code = 'ERROR';

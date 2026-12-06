@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { apiGet, safe } from '@/lib/api';
 import { absoluteUrl } from '@/lib/site';
 
-export const revalidate = 600;
+export const dynamic = 'force-dynamic';
 
 /** Rough crawl hints: hubs change often, detail pages less so. */
 function hints(path: string): Pick<MetadataRoute.Sitemap[number], 'changeFrequency' | 'priority'> {

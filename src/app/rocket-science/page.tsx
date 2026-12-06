@@ -1,5 +1,5 @@
 import { getCmsPage } from '@/components/cms/CmsPageView';
-import { ApiError, qs, safe } from '@/lib/api';
+import { API_TIMEOUT_MS, ApiError, qs, safe } from '@/lib/api';
 import type { Difficulty, DocumentCard as Doc } from '@/lib/types';
 import { landingMetadata } from '@/lib/seo';
 import { DIFFICULTY_LABEL } from '@/lib/format';
@@ -19,7 +19,7 @@ const BASE = process.env.API_INTERNAL_URL ?? 'http://localhost:4000/api/v1';
 
 /** Fetches the list including meta.topics (kept on the same tags so it revalidates with publishing). */
 async function load(params: Record<string, string | number | undefined>) {
-  const res = await fetch(`${BASE}/documents${qs({ collection: 'rocket-science', ...params })}`, { next: { tags: ['documents', 'rocket-science'], revalidate: 300 } });
+  const res = await fetch(`${BASE}/documents${qs({ collection: 'rocket-science', ...params })}`, { next: { tags: ['documents', 'rocket-science'], revalidate: 300 }, signal: AbortSignal.timeout(API_TIMEOUT_MS) });
   if (!res.ok) throw new ApiError(res.status, 'ERROR', res.statusText);
   const body = (await res.json()) as { data: Doc[]; meta: { page: number; totalPages: number; total: number; topics: string[] } };
   return body;
