@@ -122,7 +122,7 @@ export function ProgressBar({ value, label = 'Progress', size = 'md' }: { value:
 }
 
 export function Card({ children, className = '', href }: { children: ReactNode; className?: string; href?: string }) {
-  const cls = `group relative flex flex-col overflow-hidden rounded-2xl border border-line/70 bg-surface/70 backdrop-blur transition ${href ? 'hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-[0_10px_40px_-18px_rgb(56_189_248/0.6)]' : ''} ${className}`;
+  const cls = `group relative flex flex-col overflow-hidden rounded-2xl border border-line/70 bg-surface/80 transition ${href ? 'hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-[0_10px_40px_-18px_rgb(56_189_248/0.6)]' : ''} ${className}`;
   return href ? (
     <Link href={href} className={cls}>
       {children}

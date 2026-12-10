@@ -12,6 +12,11 @@ import { Attribution, MediaImage } from '@/components/MediaImage';
 import { ArticleCard } from '@/components/cards';
 import { JsonLd } from '@/components/JsonLd';
 
+/** Nothing is prerendered at build time; each page is rendered on first visit, then cached (ISR). */
+export async function generateStaticParams() {
+  return [];
+}
+
 type Props = { params: Promise<{ slug: string }> };
 const getArticle = (slug: string) => apiGetOrNull<ArticleDetail>(`/articles/${encodeURIComponent(slug)}`, ['articles', `articles:${slug}`]);
 

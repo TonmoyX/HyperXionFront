@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "next lint",
     "test:e2e": "playwright test",
-    "prebuild": "node -e \"require('fs').rmSync('.next/cache/fetch-cache',{recursive:true,force:true})\""
+    "prebuild": "node -e \"require('fs').rmSync('.next/cache/fetch-cache',{recursive:true,force:true})\" && node scripts/wait-for-api.mjs"
   },
   "dependencies": {
     "@eslint/eslintrc": "3.3.7",

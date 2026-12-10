@@ -80,7 +80,7 @@ function Dropdown({ item, pathname }: { item: NavItem; pathname: string }) {
       </button>
       {open && (
         <div className="absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 pt-2">
-          <ul className="overflow-hidden rounded-2xl border border-line/80 bg-surface/95 p-2 shadow-2xl backdrop-blur-xl">
+          <ul className="overflow-hidden rounded-2xl border border-line/80 bg-surface p-2 shadow-2xl">
             {item.children.map((c) => (
               <li key={c.id}>
                 <NavAnchor item={c} active={isActive(pathname, c.href)} className="block rounded-xl px-3.5 py-2.5 text-sm" onClick={() => setOpen(false)} />

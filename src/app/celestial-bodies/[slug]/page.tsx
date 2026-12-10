@@ -14,6 +14,11 @@ import { Markdown } from '@/components/Markdown';
 import { Attribution, MediaImage } from '@/components/MediaImage';
 import { JsonLd } from '@/components/JsonLd';
 
+/** Nothing is prerendered at build time; each page is rendered on first visit, then cached (ISR). */
+export async function generateStaticParams() {
+  return [];
+}
+
 type Props = { params: Promise<{ slug: string }> };
 const getBody = (slug: string) => apiGetOrNull<BodyDetail>(`/celestial-bodies/${encodeURIComponent(slug)}`, ['celestial-bodies', `celestial-bodies:${slug}`]);
 

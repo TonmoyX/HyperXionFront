@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
   // Browser-side router cache: show admin changes within 30 s even during in-site navigation.
   experimental: { staleTimes: { dynamic: 0, static: 30 } },
   poweredByHeader: false,
+  // Prerendering waits on the API; give a cold backend time instead of failing at 60 s.
+  staticPageGenerationTimeout: 180,
   // Lint runs separately (npm run lint); production installs skip ESLint.
   eslint: { ignoreDuringBuilds: true },
   async headers() {

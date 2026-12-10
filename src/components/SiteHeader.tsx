@@ -21,7 +21,7 @@ export function SiteHeader({ nav, settings }: { nav: NavItem[]; settings: SiteSe
   const name = settings['site.identity']?.siteName ?? 'HyperXion';
   const music = settings['site.music'];
   return (
-    <header className="sticky top-0 z-40 border-b border-line/50 bg-bg/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-line/50 bg-bg/95 md:bg-bg/70 md:backdrop-blur-xl">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-accent focus:px-3 focus:py-2 focus:text-bg">
         Skip to content
       </a>

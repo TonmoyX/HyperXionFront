@@ -22,7 +22,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
         </svg>
       </button>
       {open && (
-        <nav id="mobile-menu" className="absolute inset-x-0 top-full max-h-[80vh] overflow-y-auto border-b border-line bg-bg/95 backdrop-blur-xl">
+        <nav id="mobile-menu" className="absolute inset-x-0 top-full max-h-[80vh] overflow-y-auto border-b border-line bg-bg">
           <ul className="mx-auto max-w-7xl space-y-1 px-5 py-4">
             {items.map((it) => (
               <li key={it.id}>

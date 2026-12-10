@@ -33,7 +33,12 @@
 
 html {
   color-scheme: dark;
-  scroll-behavior: smooth;
+}
+/* Smooth scrolling only for in-page anchor jumps, never for wheel/touch scrolling. */
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within {
+    scroll-behavior: smooth;
+  }
 }
 body {
   background: var(--background);
@@ -80,17 +85,50 @@ body {
 }
 .starfield::after {
   background-size: 820px 420px;
-  background-position: 140px 90px;
   opacity: 0.22;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .starfield::after {
+/*
+ * Slow drift for the second star layer. Moving the layer with transform keeps the work on the
+ * GPU compositor (no repaint per frame). The layer is one tile larger than the viewport and moves
+ * exactly one tile, so the loop is seamless. Skipped on small screens and low-power devices.
+ */
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  html:not(.lite) .starfield::after {
+    inset: -420px 0 0 -820px;
+    will-change: transform;
     animation: drift 120s linear infinite;
   }
 }
 @keyframes drift {
   to {
-    background-position: 960px 510px;
+    transform: translate3d(820px, 420px, 0);
+  }
+}
+
+/* Off-screen sections skip layout and paint until they are about to scroll into view. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
+/*
+ * Lite mode: set by an inline script in <head> on low-memory / few-core devices or when
+ * Data Saver is on. Drops the effects that cost the most GPU time while scrolling.
+ */
+html.lite *,
+html.lite *::before,
+html.lite *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition-duration: 0s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

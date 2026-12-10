@@ -8,6 +8,11 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Markdown } from '@/components/Markdown';
 import { QuizPlayer } from '@/features/quiz/QuizPlayer';
 
+/** Nothing is prerendered at build time; each page is rendered on first visit, then cached (ISR). */
+export async function generateStaticParams() {
+  return [];
+}
+
 type Props = { params: Promise<{ slug: string }> };
 const getQuiz = (slug: string) => apiGetOrNull<QuizDetail>(`/quizzes/${encodeURIComponent(slug)}`, ['quizzes', `quizzes:${slug}`]);
 

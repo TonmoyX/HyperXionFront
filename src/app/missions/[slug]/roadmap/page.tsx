@@ -6,6 +6,11 @@ import { Container, EmptyState, MissionStatusBadge, PageHeader, ProgressBar } fr
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { MilestoneList, RoadmapList } from '@/components/timeline';
 
+/** Nothing is prerendered at build time; each page is rendered on first visit, then cached (ISR). */
+export async function generateStaticParams() {
+  return [];
+}
+
 type Props = { params: Promise<{ slug: string }> };
 type Roadmap = { mission: { slug: string; title: string; progressPercent: number; operationalStatus: MissionStatus }; items: RoadmapItem[] };
 

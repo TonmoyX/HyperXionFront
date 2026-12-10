@@ -12,6 +12,11 @@ import { MilestoneList, RoadmapList, UpdatesTimeline } from '@/components/timeli
 import { JsonLd } from '@/components/JsonLd';
 import { getMission } from './data';
 
+/** Nothing is prerendered at build time; each page is rendered on first visit, then cached (ISR). */
+export async function generateStaticParams() {
+  return [];
+}
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props) {

@@ -14,7 +14,7 @@ export function SiteFooter({ nav, header, settings }: { nav: NavItem[]; header: 
   const columns = groups.length ? groups : [{ id: 'explore', label: 'Explore', href: '/explore', isExternal: false, children: header.filter((h) => h.href !== '/about').slice(0, 5) }];
   const links = nav.filter((n) => !n.children.length);
   return (
-    <footer className="mt-10 border-t border-line/60 bg-surface/40">
+    <footer className="cv-auto mt-10 border-t border-line/60 bg-surface/40">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-8 sm:px-8 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo name={name} />

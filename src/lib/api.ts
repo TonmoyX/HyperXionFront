@@ -1,10 +1,12 @@
 import 'server-only';
+import { unstable_rethrow } from 'next/navigation';
+import { connection } from 'next/server';
 import type { Paged } from './types';
 
 const BASE = process.env.API_INTERNAL_URL ?? 'http://localhost:4000/api/v1';
 const DEFAULT_REVALIDATE = 300;
-/** A slow or sleeping backend must never hang a page render (or a build) indefinitely. */
-export const API_TIMEOUT_MS = Number(process.env.API_TIMEOUT_MS ?? 10_000);
+/** Long enough for a sleeping Render free instance to wake (~50 s), but never unbounded. */
+export const API_TIMEOUT_MS = Number(process.env.API_TIMEOUT_MS ?? 55_000);
 
 export class ApiError extends Error {
   constructor(
@@ -25,12 +27,32 @@ interface Envelope<T> {
  * Server-side fetch against the backend API. Responses are cached by Next.js and tagged so the
  * backend can trigger on-demand revalidation when published content changes.
  */
+const IS_BUILD = process.env.NEXT_PHASE === 'phase-production-build';
+
+/**
+ * During `next build` an unreachable or waking API must not fail the deploy. Opting the page into
+ * request-time rendering lets the build finish; the page then renders (and caches its data) on
+ * the first visit instead of being prerendered.
+ */
+async function deferIfBuilding(path: string, reason: string) {
+  if (!IS_BUILD) return;
+  console.warn(`[api] ${path}: ${reason} during build; this page will render on request instead.`);
+  await connection();
+}
+
 async function request<T>(path: string, tags: string[], revalidate = DEFAULT_REVALIDATE): Promise<Envelope<T>> {
-  const res = await fetch(`${BASE}${path}`, {
-    headers: { accept: 'application/json' },
-    next: { tags, revalidate },
-    signal: AbortSignal.timeout(API_TIMEOUT_MS),
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${BASE}${path}`, {
+      headers: { accept: 'application/json' },
+      next: { tags, revalidate },
+      signal: AbortSignal.timeout(API_TIMEOUT_MS),
+    });
+  } catch (e) {
+    await deferIfBuilding(path, 'API unreachable');
+    throw e;
+  }
+  if (res.status >= 500) await deferIfBuilding(path, `API answered ${res.status}`);
   if (!res.ok) {
     let code = 'ERROR';
     let message = res.statusText;
@@ -41,7 +63,8 @@ async function request<T>(path: string, tags: string[], revalidate = DEFAULT_REV
     } catch {
       /* non-JSON error */
     }
-    throw new ApiError(res.status, code, message);
+    // HTTP/2 responses carry no status text, so always say which call failed.
+    throw new ApiError(res.status, code, `${message || 'Request failed'} (${res.status} ${path})`);
   }
   return res.json();
 }
@@ -70,6 +93,7 @@ export async function safe<T>(p: Promise<T>, fallback: T): Promise<T> {
   try {
     return await p;
   } catch (e) {
+    unstable_rethrow(e); // let Next.js control-flow errors (notFound, dynamic bail-out) through
     console.error('[api]', e instanceof Error ? e.message : e);
     return fallback;
   }

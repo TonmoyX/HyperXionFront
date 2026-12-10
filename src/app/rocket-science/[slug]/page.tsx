@@ -10,6 +10,11 @@ import { Markdown } from '@/components/Markdown';
 import { JsonLd } from '@/components/JsonLd';
 import { DocumentCard } from '@/features/documents/DocumentCard';
 
+/** Nothing is prerendered at build time; each page is rendered on first visit, then cached (ISR). */
+export async function generateStaticParams() {
+  return [];
+}
+
 type Props = { params: Promise<{ slug: string }> };
 const getDoc = (slug: string) => apiGetOrNull<DocumentDetail>(`/documents/${encodeURIComponent(slug)}`, ['documents', `documents:${slug}`]);
 

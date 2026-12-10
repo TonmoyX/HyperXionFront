@@ -141,7 +141,7 @@ async function Block({ section, first, heroArt }: { section: CmsSection; first: 
 
 function Band({ children, narrow = false }: { children: React.ReactNode; narrow?: boolean }) {
   return (
-    <section className="py-6 sm:py-8">
+    <section className="cv-auto py-6 sm:py-8">
       <Container className={narrow ? 'max-w-3xl' : ''}>{children}</Container>
     </section>
   );

@@ -29,10 +29,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Pages are rendered on request rather than prerendered during `next build`, so a deploy never
- * depends on the API being awake. API responses are still cached per fetch (revalidate + tags).
+ * Runs before first paint: flags low-power devices (few cores, little memory, Data Saver) so CSS
+ * can drop blur, animation and transitions for them. Kept tiny and dependency-free.
  */
-export const dynamic = 'force-dynamic';
+const LITE_SCRIPT = `try{var n=navigator,c=n.connection;if((n.hardwareConcurrency||8)<=4||(n.deviceMemory||8)<=4||(c&&(c.saveData||/2g/.test(c.effectiveType||''))))document.documentElement.classList.add('lite')}catch(e){}`;
 
 export const viewport: Viewport = { themeColor: '#070B16', colorScheme: 'dark' };
 
@@ -41,7 +41,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const name = settings['site.identity']?.siteName ?? 'HyperXion';
   const sameAs = (settings['site.social']?.links ?? []).map((l) => l.href).filter((h) => /^https?:\/\//.test(h));
   return (
-    <html lang="en-GB" className={`${inter.variable} ${display.variable}`}>
+    <html lang="en-GB" className={`${inter.variable} ${display.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LITE_SCRIPT }} />
+      </head>
       <body className="min-h-screen">
         <div className="starfield" aria-hidden />
         <AnnouncementBar settings={settings} />

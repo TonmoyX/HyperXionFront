@@ -4,7 +4,7 @@ import { getSettings } from '@/lib/seo';
 export const alt = 'HyperXion: planets, missions and space science';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 /** Share card used whenever a page has no image of its own. */
 export default async function OgImage() {
