@@ -1,9 +1,10 @@
 import { permanentRedirect } from 'next/navigation';
 import { CmsPageView, cmsMetadata } from '@/components/cms/CmsPageView';
+import { slugParams } from '@/lib/static-params';
 
-/** Nothing is prerendered at build time; each page is rendered on first visit, then cached (ISR). */
-export async function generateStaticParams() {
-  return [];
+/** Prerender every published page at build time; new ones render on first visit (ISR). */
+export function generateStaticParams() {
+  return slugParams('/p');
 }
 
 type Props = { params: Promise<{ slug: string }> };

@@ -27,7 +27,7 @@ export function DocumentCard({ doc }: { doc: Doc }) {
         <h3 className="mt-2 font-display text-base font-semibold leading-snug text-fg group-hover:text-accent">{doc.title}</h3>
         {doc.summary && <p className="mt-1.5 line-clamp-2 text-sm text-muted">{doc.summary}</p>}
         <p className="mt-auto pt-3 text-xs text-muted">
-          {[doc.authors, fileSize(doc.file?.byteSize), `${doc.downloadCount} download${doc.downloadCount === 1 ? '' : 's'}`].filter(Boolean).join(' · ')}
+          {[doc.authors, doc.file && 'Read online', fileSize(doc.file?.byteSize)].filter(Boolean).join(' · ')}
         </p>
       </div>
     </Link>

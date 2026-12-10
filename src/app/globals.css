@@ -213,3 +213,10 @@ html.lite *::after {
 @media (prefers-reduced-motion: reduce) {
   [class*="animate-[eq"] { animation: none !important; transform: scaleY(0.6); }
 }
+
+/* The PDF reader is for on-screen reading only. */
+@media print {
+  .pdf-reader {
+    display: none !important;
+  }
+}

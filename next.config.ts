@@ -12,7 +12,11 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Browser-side router cache: show admin changes within 30 s even during in-site navigation.
-  experimental: { staleTimes: { dynamic: 0, static: 30 } },
+  experimental: {
+    staleTimes: { dynamic: 0, static: 30 },
+    // Prerender a few pages at a time so the free-tier API and its 5 DB connections keep up.
+    staticGenerationMaxConcurrency: 3,
+  },
   poweredByHeader: false,
   // Prerendering waits on the API; give a cold backend time instead of failing at 60 s.
   staticPageGenerationTimeout: 180,

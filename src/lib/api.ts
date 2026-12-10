@@ -1,4 +1,5 @@
 import 'server-only';
+import { unstable_cache } from 'next/cache';
 import { unstable_rethrow } from 'next/navigation';
 import { connection } from 'next/server';
 import type { Paged } from './types';
@@ -41,13 +42,20 @@ async function deferIfBuilding(path: string, reason: string) {
 }
 
 async function request<T>(path: string, tags: string[], revalidate = DEFAULT_REVALIDATE): Promise<Envelope<T>> {
-  let res: Response;
-  try {
-    res = await fetch(`${BASE}${path}`, {
+  const call = () =>
+    fetch(`${BASE}${path}`, {
       headers: { accept: 'application/json' },
       next: { tags, revalidate },
       signal: AbortSignal.timeout(API_TIMEOUT_MS),
     });
+  let res: Response;
+  try {
+    res = await call();
+    // A small free-tier API can buckle while the build fetches many pages at once: retry briefly.
+    for (let attempt = 1; IS_BUILD && res.status >= 500 && attempt <= 3; attempt++) {
+      await new Promise((r) => setTimeout(r, 1500 * attempt));
+      res = await call();
+    }
   } catch (e) {
     await deferIfBuilding(path, 'API unreachable');
     throw e;
@@ -78,14 +86,23 @@ export async function apiList<T>(path: string, tags: string[], revalidate?: numb
   return { items: r.data, page: r.meta.page ?? 1, limit: r.meta.limit ?? r.data.length, total: r.meta.total ?? r.data.length, totalPages: r.meta.totalPages ?? 1 };
 }
 
-/** Returns null for 404 so pages can call notFound(). */
-export async function apiGetOrNull<T>(path: string, tags: string[]): Promise<T | null> {
+async function getOrNull<T>(path: string, tags: string[]): Promise<T | null> {
   try {
     return await apiGet<T>(path, tags);
   } catch (e) {
     if (e instanceof ApiError && e.status === 404) return null;
     throw e;
   }
+}
+
+/**
+ * Returns null for 404 so pages can call notFound(). Next.js only caches successful fetches, so a
+ * missing record (e.g. an optional CMS page) would hit the API on every visit; the "not found"
+ * answer is cached too, under the same tags, so publishing the record still refreshes it.
+ */
+export function apiGetOrNull<T>(path: string, tags: string[]): Promise<T | null> {
+  if (IS_BUILD) return getOrNull<T>(path, tags);
+  return unstable_cache(() => getOrNull<T>(path, tags), ['api-or-null', path], { tags, revalidate: DEFAULT_REVALIDATE })();
 }
 
 /** Never let a secondary widget take down the page: log and fall back. */

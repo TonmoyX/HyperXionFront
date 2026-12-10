@@ -5,10 +5,11 @@ import { pageMetadata } from '@/lib/seo';
 import { Container, EmptyState, MissionStatusBadge, PageHeader, ProgressBar } from '@/components/ui';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { MilestoneList, RoadmapList } from '@/components/timeline';
+import { slugParams } from '@/lib/static-params';
 
-/** Nothing is prerendered at build time; each page is rendered on first visit, then cached (ISR). */
-export async function generateStaticParams() {
-  return [];
+/** Prerender every published page at build time; new ones render on first visit (ISR). */
+export function generateStaticParams() {
+  return slugParams('/missions', '/roadmap');
 }
 
 type Props = { params: Promise<{ slug: string }> };

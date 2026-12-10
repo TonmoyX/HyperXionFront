@@ -9,10 +9,12 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Markdown } from '@/components/Markdown';
 import { JsonLd } from '@/components/JsonLd';
 import { DocumentCard } from '@/features/documents/DocumentCard';
+import { PdfReader } from '@/features/documents/PdfReader';
+import { slugParams } from '@/lib/static-params';
 
-/** Nothing is prerendered at build time; each page is rendered on first visit, then cached (ISR). */
-export async function generateStaticParams() {
-  return [];
+/** Prerender every published page at build time; new ones render on first visit (ISR). */
+export function generateStaticParams() {
+  return slugParams('/rocket-science');
 }
 
 type Props = { params: Promise<{ slug: string }> };
@@ -29,7 +31,6 @@ export default async function DocumentPage({ params }: Props) {
   const { slug } = await params;
   const d = await getDoc(slug);
   if (!d) notFound();
-  const download = `/api/v1/documents/${d.slug}/download`;
   const facts: [string, string | null][] = [
     ['Topic', d.topic],
     ['Level', DIFFICULTY_LABEL[d.level]],
@@ -37,8 +38,8 @@ export default async function DocumentPage({ params }: Props) {
     ['Publisher', d.publisher],
     ['Year', d.publishedYear ? String(d.publishedYear) : null],
     ['License', d.license],
-    ['File', d.file ? `PDF · ${fileSize(d.file.byteSize)}` : null],
-    ['Downloads', String(d.downloadCount)],
+    ['Format', d.file ? `PDF · ${fileSize(d.file.byteSize)}` : null],
+    ['Access', d.file ? 'Read online' : null],
   ];
   return (
     <article>
@@ -67,12 +68,9 @@ export default async function DocumentPage({ params }: Props) {
         <h1 className="mt-3 max-w-4xl font-display text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{d.title}</h1>
         {d.summary && <p className="mt-3 max-w-3xl text-lg text-muted">{d.summary}</p>}
         {d.file && (
-          <div className="mt-5 flex flex-wrap gap-3">
-            <a href={download} className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg shadow-[0_0_30px_-8px_rgb(56_189_248/0.8)] hover:bg-sky-300">
-              ↓ Download PDF <span className="font-normal opacity-80">({fileSize(d.file.byteSize)})</span>
-            </a>
-            <a href={d.file.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-5 py-2.5 text-sm font-semibold text-fg hover:border-accent/60">
-              Open in new tab ↗
+          <div className="mt-5">
+            <a href="#reader" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg shadow-[0_0_30px_-8px_rgb(56_189_248/0.8)] hover:bg-sky-300">
+              Start reading <span aria-hidden>↓</span>
             </a>
           </div>
         )}
@@ -81,13 +79,8 @@ export default async function DocumentPage({ params }: Props) {
       <Container className="grid gap-8 py-8 lg:grid-cols-[1.7fr_1fr]">
         <div className="min-w-0 space-y-6">
           {d.file ? (
-            <div className="overflow-hidden rounded-2xl border border-line/70 bg-surface/70">
-              <object data={`${d.file.url}#view=FitH`} type="application/pdf" className="block h-[75vh] min-h-[520px] w-full" aria-label={`${d.title} (PDF)`}>
-                <div className="flex h-[320px] flex-col items-center justify-center gap-3 p-6 text-center text-muted">
-                  <p>Your browser can’t display the PDF here.</p>
-                  <a href={download} className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg">Download the PDF</a>
-                </div>
-              </object>
+            <div id="reader" className="scroll-mt-24">
+              <PdfReader src={`/api/documents/${encodeURIComponent(d.slug)}/pdf`} title={d.title} />
             </div>
           ) : (
             <p className="rounded-2xl border border-dashed border-line p-8 text-center text-muted">The file for this document is not available right now.</p>

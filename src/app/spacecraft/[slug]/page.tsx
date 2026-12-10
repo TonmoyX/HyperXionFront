@@ -13,10 +13,11 @@ import { Attribution, MediaImage } from '@/components/MediaImage';
 import { SpacecraftVisual } from '@/components/SpacecraftVisual';
 import { SpacecraftCard } from '@/components/cards';
 import { JsonLd } from '@/components/JsonLd';
+import { slugParams } from '@/lib/static-params';
 
-/** Nothing is prerendered at build time; each page is rendered on first visit, then cached (ISR). */
-export async function generateStaticParams() {
-  return [];
+/** Prerender every published page at build time; new ones render on first visit (ISR). */
+export function generateStaticParams() {
+  return slugParams('/spacecraft');
 }
 
 type Props = { params: Promise<{ slug: string }> };

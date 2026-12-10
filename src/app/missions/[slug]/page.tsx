@@ -11,10 +11,11 @@ import { Attribution, MediaImage } from '@/components/MediaImage';
 import { MilestoneList, RoadmapList, UpdatesTimeline } from '@/components/timeline';
 import { JsonLd } from '@/components/JsonLd';
 import { getMission } from './data';
+import { slugParams } from '@/lib/static-params';
 
-/** Nothing is prerendered at build time; each page is rendered on first visit, then cached (ISR). */
-export async function generateStaticParams() {
-  return [];
+/** Prerender every published page at build time; new ones render on first visit (ISR). */
+export function generateStaticParams() {
+  return slugParams('/missions');
 }
 
 type Props = { params: Promise<{ slug: string }> };
